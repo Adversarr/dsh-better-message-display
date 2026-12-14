@@ -5,6 +5,7 @@
   <p>
     <a href="#-core-features">Core Features</a> ·
     <a href="#-installation">Installation</a> ·
+    <a href="https://www.npmjs.com/package/dsh-better-message-display">npm</a> ·
     <a href="#-quick-start">Quick Start</a> ·
     <a href="#-settings">Settings</a> ·
     <a href="examples/README.md">Demo Gallery</a> ·
@@ -74,7 +75,21 @@ Select a screenshot for the prompt, walkthrough and complete reply. These screen
 
 ## 🚀 Installation
 
-Use the **Web** profile with Node.js 24.22.3 and pnpm 12.29.0. Stop DSH Web, then run these commands from the root of your checkout.
+1. In DSH Web, open **Plugins → Add plugin**. If prompted, choose **Install a third-party plugin**.
+2. Enter `dsh-better-message-display@latest` and confirm. The [npm package](https://www.npmjs.com/package/dsh-better-message-display) includes the built plugin.
+3. Restart DSH if prompted, then reload the page.
+
+To install or update from the command line, stop DSH Web and run these commands with Node.js 24 or later.
+
+```sh
+dsh plugin --profile web add dsh-better-message-display@latest
+dsh web
+```
+
+<details>
+<summary><strong>Build from source for development</strong></summary>
+
+Stop DSH Web, then run these commands from the repository root using Node.js 24 or 26 and pnpm 12.29.0.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -85,10 +100,7 @@ dsh web
 
 This links the checkout to your Web profile. Keep the directory in place and rebuild after updates.
 
-<details>
-<summary><strong>Install a packaged copy</strong></summary>
-
-After <code>pnpm build</code>, use these commands in place of the directory installation and startup commands.
+To install a packaged copy instead, replace the last two commands with the following.
 
 ```sh
 pnpm pack --out "$PWD/plugin.tgz"

@@ -1,6 +1,6 @@
 {
   "name": "dsh-better-message-display",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Add diagrams, charts, sandboxed HTML widgets, review cards and follow-up suggestions to DeepSeek Harness Web conversations.",
   "type": "module",
   "license": "MIT",

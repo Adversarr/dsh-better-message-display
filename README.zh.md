@@ -5,6 +5,7 @@
   <p>
     <a href="#-核心功能">核心功能</a> ·
     <a href="#-安装">安装</a> ·
+    <a href="https://www.npmjs.com/package/dsh-better-message-display">npm</a> ·
     <a href="#-快速上手">快速上手</a> ·
     <a href="#-设置">设置</a> ·
     <a href="examples/README.md">示例集（英文）</a> ·
@@ -74,7 +75,21 @@
 
 ## 🚀 安装
 
-使用 **Web** 配置。以下步骤已在 Node.js 24.22.3 和 pnpm 12.29.0 上验证。停止 DSH Web 后，在仓库根目录执行以下命令。
+1. 在 DSH Web 中打开**插件 → 添加插件**。如果需要选择安装方式，请选**安装第三方插件**。
+2. 输入 `dsh-better-message-display@latest` 并确认安装。[npm 包](https://www.npmjs.com/package/dsh-better-message-display)已包含构建好的插件，无需自行编译。
+3. 如果 DSH 提示重启，请先重启，再刷新页面。
+
+如需通过命令行安装或更新，请使用 Node.js 24 或更高版本，停止 DSH Web 后执行以下命令。
+
+```sh
+dsh plugin --profile web add dsh-better-message-display@latest
+dsh web
+```
+
+<details>
+<summary><strong>从源码构建（开发用）</strong></summary>
+
+使用 Node.js 24 或 26 和 pnpm 12.29.0。停止 DSH Web 后，在仓库根目录执行以下命令。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -85,10 +100,7 @@ dsh web
 
 这样会将当前源码目录链接到 Web 配置。请保留该目录，更新代码后重新构建。
 
-<details>
-<summary><strong>安装打包副本</strong></summary>
-
-执行 <code>pnpm build</code> 后，改用以下命令打包、安装并启动 DSH Web。
+如需安装打包副本，请将最后两条命令替换为以下命令。
 
 ```sh
 pnpm pack --out "$PWD/plugin.tgz"
