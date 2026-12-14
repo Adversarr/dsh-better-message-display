@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Read the exact pnpm version from package.json's packageManager field.
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - name: Verify the installable tarball
+        shell: bash
+        run: |
+          pnpm pack --out "$RUNNER_TEMP/plugin.tgz"
+          tar -tzf "$RUNNER_TEMP/plugin.tgz" | LC_ALL=C sort > "$RUNNER_TEMP/files"
+          diff -u - "$RUNNER_TEMP/files" <<'FILES'
+          package/LICENSE
+          package/README.md
+          package/README.zh.md
+          package/cordis.patch.yml
+          package/lib/THIRD_PARTY_NOTICES.txt
+          package/lib/client.js
+          package/lib/index.js
+          package/locale/en.json
+          package/locale/zh.json
+          package/package.json
+          FILES
