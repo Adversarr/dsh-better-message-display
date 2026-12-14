@@ -1,6 +1,6 @@
 # Testing
 
-Run the automated checks from the repository root with Node.js 24 and the pnpm version in [package.json](../package.json).
+Run the automated checks from the repository root with Node.js 24 or 26 and the pnpm version in [package.json](../package.json). CI runs the same checks and verifies the tarball on both Node versions.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -8,6 +8,8 @@ pnpm check
 ```
 
 This checks types, builds the plugin, checks local documentation links and fixture extraction, and runs Vitest. The tests use a restricted VM and simulated browser and DSH services. To validate the examples alone without opening any ports, run `node scripts/fixture-server.mjs --check`.
+
+On Node.js 26, the built-in `localStorage` global can mask jsdom's storage even when no storage file is configured. The [Vitest configuration](../vitest.config.ts) disables Node's Web Storage in test workers so jsdom supplies its own storage for preference and locale tests. No shell flags or storage files are needed.
 
 Record source inspection, automated checks and live Web results separately in [DSH integration](dsh-integration.md). Include the case IDs, plugin build, DSH version, browser and any optional sidebar plugin. A simulated provider exercises DSH rendering but cannot show how a real model chooses a presentation.
 

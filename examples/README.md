@@ -15,6 +15,8 @@ The prompts, replies and screenshots are in English. Switch DSH to Chinese to tr
 
 ## Replay a demo
 
+To check the example files before starting DSH, run `node scripts/fixture-server.mjs --check` from the repository root. The [automated checks](../docs/testing.md) include this step on Node.js 24 and 26.
+
 1. Start the [local provider and a disposable DSH Web profile](../docs/testing.md#reproduce-a-reply-in-dsh-web). Select **Local fixture**.
 2. Open a new chat and send the exact prompt from the table. The local provider returns the corresponding example. The financial data is fictional.
 3. Try the controls in the assistant’s reply. Review HTML before running it. For the coding demo, use the optional [sample workspace file](demos/coding.md#sample-workspace-file) to enable file navigation.
