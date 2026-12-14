@@ -91,8 +91,8 @@ dsh web
 执行 <code>pnpm build</code> 后，改用以下命令打包、安装并启动 DSH Web。
 
 ```sh
-pnpm pack
-dsh plugin --profile web add "$PWD/dsh-better-message-display-0.1.2.tgz"
+pnpm pack --out "$PWD/plugin.tgz"
+dsh plugin --profile web add "$PWD/plugin.tgz"
 dsh web
 ```
 

@@ -4,6 +4,10 @@
   "description": "Add diagrams, charts, sandboxed HTML widgets, review cards and follow-up suggestions to DeepSeek Harness Web conversations.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Adversarr/dsh-better-message-display.git"
+  },
   "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=24",

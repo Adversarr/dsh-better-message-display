@@ -91,8 +91,8 @@ This links the checkout to your Web profile. Keep the directory in place and reb
 After <code>pnpm build</code>, use these commands in place of the directory installation and startup commands.
 
 ```sh
-pnpm pack
-dsh plugin --profile web add "$PWD/dsh-better-message-display-0.1.2.tgz"
+pnpm pack --out "$PWD/plugin.tgz"
+dsh plugin --profile web add "$PWD/plugin.tgz"
 dsh web
 ```
 

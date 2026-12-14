@@ -13,6 +13,22 @@ On Node.js 26, the built-in `localStorage` global can mask jsdom's storage even 
 
 Record source inspection, automated checks and live Web results separately in [DSH integration](dsh-integration.md). Include the case IDs, plugin build, DSH version, browser and any optional sidebar plugin. A simulated provider exercises DSH rendering but cannot show how a real model chooses a presentation.
 
+## Verify and publish a release
+
+Run **Actions → Publish to npm → Run workflow** on `main` to check both Node versions and download the verified Node 24 artifact, `plugin.tgz`. Manual runs always skip publishing. For `INT-1`, use the absolute path to this tarball in place of the checkout in the [disposable Web profile](#reproduce-a-reply-in-dsh-web).
+
+Configure the package's [npm trusted publisher](https://docs.npmjs.com/trusted-publishers/) for GitHub Actions, owner `Adversarr`, repository `dsh-better-message-display`, workflow `publish.yml` and a blank environment. Enable **Allow npm publish**. No npm token or separate dist-tag permission is needed. Make the first automated release within two days of creating the connection.
+
+For a release, commit a new stable version in `package.json` and push it to `main`. After CI passes, run these commands from that commit. **Pushing the tag publishes the package publicly.**
+
+```sh
+tag="v$(node -p "require('./package.json').version")"
+git tag -a "$tag" -m "Release $tag"
+git push origin "refs/tags/$tag"
+```
+
+The [publish workflow](../.github/workflows/publish.yml) runs [CI](../.github/workflows/ci.yml) again on the tagged commit. Only a new `vX.Y.Z` tag matching the packed plugin version can publish. After both checks pass, a separate job publishes the same Node 24 tarball using OIDC. Check `npm view dsh-better-message-display@latest version --registry=https://registry.npmjs.org/` before announcing the release.
+
 ## Reproduce a reply in DSH Web
 
 The [fixture server](../scripts/fixture-server.mjs) returns scripted replies and counts requests to a separate local server. Use synthetic messages and files only. In one terminal, start it from the repository root and wait for `BMD_SERVERS_READY`.

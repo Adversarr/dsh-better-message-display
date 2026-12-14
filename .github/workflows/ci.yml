@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:
+    inputs:
+      upload_package:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -24,7 +29,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-          cache: pnpm
+          cache: ${{ !inputs.upload_package && 'pnpm' || '' }}
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - name: Verify the installable tarball
@@ -44,3 +49,10 @@ jobs:
           package/locale/zh.json
           package/package.json
           FILES
+      - name: Upload the verified npm package
+        if: inputs.upload_package && matrix.node == 24
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          path: ${{ runner.temp }}/plugin.tgz
+          archive: false
+          if-no-files-found: error

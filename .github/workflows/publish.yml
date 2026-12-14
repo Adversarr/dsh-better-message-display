@@ -1,0 +1,43 @@
+name: Publish to npm
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  # A manual run prepares the tarball for inspection without publishing.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: ./.github/workflows/ci.yml
+    with:
+      upload_package: true
+
+  publish:
+    needs: verify
+    if: >-
+      github.repository == 'Adversarr/dsh-better-message-display' &&
+      github.event_name == 'push' && github.ref_type == 'tag' && github.event.created
+    runs-on: ubuntu-latest
+    concurrency: npm-publish
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: plugin.tgz
+      - name: Match the packed plugin to the release tag
+        shell: bash
+        run: |
+          tar -xOzf plugin.tgz package/package.json | jq -e --arg tag "$GITHUB_REF_NAME" '
+            .name == "dsh-better-message-display" and ("v" + .version) == $tag
+          '
+      - name: Publish the verified tarball via npm trusted publishing
+        run: npm publish ./plugin.tgz --registry=https://registry.npmjs.org/ --access public --ignore-scripts --provenance
